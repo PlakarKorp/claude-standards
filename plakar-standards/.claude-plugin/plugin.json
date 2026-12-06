@@ -2,7 +2,6 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "plakar-standards",
   "displayName": "PlakarKorp Standards",
-  "version": "0.1.0",
   "description": "PlakarKorp engineering conventions: session-injected rules, gofmt/vet/lint feedback on every write, guards on generated and vendored trees.",
   "author": {
     "name": "PlakarKorp",

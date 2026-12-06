@@ -143,4 +143,13 @@ Test a hook before pushing:
 make check                    # shellcheck + payload smoke tests
 ```
 
-Developers pick up the change on their next session.
+The plugin sets no `version`, so every commit on `main` is an update. A
+developer gets it when the marketplace refreshes: on its own where auto-update
+is on for it, otherwise with
+
+```
+claude plugin marketplace update plakar
+claude plugin update plakar-standards@plakar
+```
+
+and it loads in the sessions started after that.
