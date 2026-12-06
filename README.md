@@ -17,6 +17,7 @@ config file.
 | Generated, vendored and lock files | `PreToolUse` denies the write | Yes, hard |
 | Posting into GitHub conversations | `PreToolUse` denies the `gh` call | Yes, hard |
 | Pre-PR review | `plakar-reviewer` subagent | No — advisory |
+| Planning, writing and checking work | the roles in `agents/`, run by the lead | No — advisory |
 
 The split matters. Prose in `rules/` is context: Claude tries to follow it and
 mostly does. Only the hooks actually stop anything. Anything that can be a lint
@@ -46,9 +47,39 @@ claude-standards/
     │   ├── guard-github.sh           # PreToolUse  Bash
     │   ├── go-check.sh               # PostToolUse Write|Edit
     │   └── _lib.sh
-    ├── agents/plakar-reviewer.md
-    └── commands/standards-check.md
+    ├── agents/
+    │   ├── lead.md                   # picks the workflow and the team, talks to the human
+    │   ├── planner.md                # builds the plan for a topic
+    │   ├── idea.md                   # ideas from what exists and what people want
+    │   ├── reviewer.md               # second pair of eyes on a plan or on code
+    │   ├── developer.md              # lands a plan step by step
+    │   ├── stylist.md                # shape of the code, commits and PR prose
+    │   ├── git-keeper.md             # shape of commits, PRs and their order
+    │   ├── tester.md                 # validates the developer's tests, coverage
+    │   ├── qa.md                     # end-to-end behaviour and contracts
+    │   ├── security.md               # security issues, each one proven
+    │   ├── doc-keeper.md             # documentation true to the software
+    │   └── plakar-reviewer.md
+    └── commands/
+        ├── lead.md                   # /lead: this session acts as the lead
+        └── standards-check.md
 ```
+
+## Roles
+
+The agents are roles a piece of work goes through. Each one runs as a subagent
+or on its own:
+
+```
+claude -p --agent plakar-standards:stylist "Judge the change on this branch."
+```
+
+The lead picks a workflow and a team for the task and is the only one talking
+to the human. Start a session as the lead with `--agent plakar-standards:lead`,
+or type `/lead <the work>` in a session that is already running. Roles message
+each other directly when the session can form an agent team
+(`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`, interactive only); otherwise the
+lead carries the messages.
 
 ## Installing
 
