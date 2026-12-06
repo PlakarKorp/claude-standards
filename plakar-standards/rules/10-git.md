@@ -6,12 +6,15 @@
 - Branch names are `<username>/<slug>`, the developer's username, the slug
   saying what the change does. `poolpOrg/org-scoped-credentials`, not `fix` or
   `wip`.
-- Subject: imperative, lowercase after the area prefix, no trailing period,
-  under ~72 characters. `storage/s3: retry on 503 instead of failing the run`
-- Most commits need no body. When one is needed, it says why, in a sentence or
-  two. Three paragraphs means the change should be split.
-- PR descriptions: two or three sentences. What changed and why. No smileys, no
-  walkthrough, no restating the commits.
+- Subject: `area: clear synopsis`, imperative, lowercase after the area prefix,
+  no trailing period, under ~72 characters.
+  `storage/s3: retry on 503 instead of failing the run`
+- Body: what the commit brings, in one or a few lines, straight to the point.
+  A bug fix also says what the issue was, how it could be seen, and how it is
+  fixed. Three paragraphs means the change should be split.
+- PR descriptions sum up the commits in two or three sentences, under the same
+  rules. A PR of one commit reuses that commit's message. No smileys, no
+  walkthrough.
 - Split a big topic into stacked PRs, each reviewable on its own, rather than
   one PR with a long commit list.
 - Never comment on or reply to an issue, a PR comment or a review. Work at the
